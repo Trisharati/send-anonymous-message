@@ -6,7 +6,7 @@ import { User } from "next-auth";
 import mongoose from "mongoose";
 import { authOptions } from '../../auth/[...nextauth]/options';
 
-export async function DELETE(request: Request,{params}:{params:{messageId:string}}) //messageid == [folder name]
+export async function DELETE(request: Request,{params}:{params:Promise<{messageId:string}>}) //messageid == [folder name]
 {
   await dbConnect();
   const session = await getServerSession(authOptions);
