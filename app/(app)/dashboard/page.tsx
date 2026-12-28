@@ -29,9 +29,7 @@ function Dashboard() {
   const [isSwitchLoading, setIsSwitchLoading] = useState(false);
   const [messageStatus, setMessageStatus] = useState(true);
   const { data: session } = useSession();
-  const username = session?.user?.username;
-  const baseUrl = `${window.location.protocol}//${window.location.host}`;
-  const profileUrl = `${baseUrl}/u/${username}`;
+  const username = session?.user?.username;  
   const form = useForm({
     resolver: zodResolver(acceptMessageSchema),
   });
@@ -102,6 +100,12 @@ function Dashboard() {
     fetchAcceptMessages();
     fetchMessages();
   }, [session, setValue, fetchAcceptMessages, fetchMessages]);
+
+const [origin, setOrigin] = useState("");
+useEffect(() => {
+  setOrigin(window.location.origin);
+}, []);
+const profileUrl = `${origin}/u/${username}`;
 
   const handleSwitchChange = async () => {
     try {
